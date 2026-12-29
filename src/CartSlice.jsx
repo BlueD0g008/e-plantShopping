@@ -20,15 +20,10 @@ export const CartSlice = createSlice({
     
     },
     removeItem: (state, action) => {
-        const { name, image, cost } = action.payload;
+        const { name } = action.payload;
+        state.items = state.items.filter(item => item.name !== name);
 
-        const removedItem = state.items = state.items.filter(item => item.name !== action.payload);
-
-        if (removedItem)
-        {
-            removedItem.quantity--
-        }
-
+        
     },
     updateQuantity: (state, action) => {
         const { name, quantity } = action.payload; // Destructure the product name and new quantity from the action payload
