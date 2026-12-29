@@ -24,7 +24,7 @@ export const CartSlice = createSlice({
 
         const removedItem = state.items = state.items.filter(item => item.name !== action.payload);
 
-        if (removedItemI
+        if (removedItem)
         {
             removedItem.quantity--
         }
